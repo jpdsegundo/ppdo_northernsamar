@@ -10,11 +10,12 @@ You need PHP 8.3+, Composer and Node.js 22+.
 
 ```
 composer setup
-php artisan db:seed
 php artisan ppdo:staff you@example.com
 ```
 
-`composer setup` installs everything, creates `.env`, prepares the database and builds the front end. `db:seed` adds the starting content. `ppdo:staff` creates a staff account and asks for its password; there is no default account.
+`composer setup` installs everything, creates `.env`, prepares the database with its starting content (services, agenda directions, figures, library, updates and office details) and builds the front end. `ppdo:staff` creates a staff account and asks for its password; there is no default account.
+
+Already set up from an earlier copy? Run `php artisan migrate` once: it adds the starting content to any list that is still empty and leaves everything else alone. `php artisan db:seed` does the same at any time.
 
 Then start it with two terminals, and open http://localhost:8000:
 
@@ -32,7 +33,7 @@ To put it on the server, follow [docs/DEPLOY-HOSTINGER.md](docs/DEPLOY-HOSTINGER
 | `routes/web.php` | Every address: pages, API, admin API, embedded maps |
 | `app/Http/Controllers` | Public API, contact form, Facebook posts; staff API in `Admin/` |
 | `config/content.php` | The lists and settings staff can edit, with their form fields and validation |
-| `database/seeders` | Starting content |
+| `database/seeders` | Starting content, loaded by the migrations (it fills only empty lists) |
 | `resources/js/pages` | One React component per page |
 | `resources/js/components` | Shared pieces: header, dialogs, cards, home sections, charts |
 | `resources/js/embed`, `components/embed` | The maps and dashboards, each a small page shown in a frame |

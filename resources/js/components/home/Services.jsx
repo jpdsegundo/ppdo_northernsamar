@@ -16,6 +16,8 @@ function trackPointer(event) {
 
 export function Services() {
     const { services } = useSite();
+    // with nothing published there is nothing to show under the heading, so leave the section out
+    if (!services?.length) return null;
     return (
         <section className="band" id="services" aria-labelledby="svc-title">
             <Parallax

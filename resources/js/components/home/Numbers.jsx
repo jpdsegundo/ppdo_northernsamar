@@ -24,24 +24,28 @@ export function Numbers() {
                         The figures planners reach for first, kept in one place.
                     </p>
                 </Reveal>
-                <Reveal className="stats stagger" id="stats">
-                    {stats.map((s) => (
-                        <div className="stat glass" key={s.id}>
-                            <b>
-                                <CountUp value={Number(s.value)} decimals={Number(s.decimals) || 0} />
-                                {s.unit && <small>{s.unit}</small>}
-                            </b>
-                            <span>{s.label}</span>
-                            <div className="bar">
-                                <GrowBar to={Math.min(100, Math.max(0, Number(s.bar) || 0))} />
+                {stats?.length > 0 && (
+                    <Reveal className="stats stagger" id="stats">
+                        {stats.map((s) => (
+                            <div className="stat glass" key={s.id}>
+                                <b>
+                                    <CountUp value={Number(s.value)} decimals={Number(s.decimals) || 0} />
+                                    {s.unit && <small>{s.unit}</small>}
+                                </b>
+                                <span>{s.label}</span>
+                                <div className="bar">
+                                    <GrowBar to={Math.min(100, Math.max(0, Number(s.bar) || 0))} />
+                                </div>
                             </div>
-                        </div>
-                    ))}
-                </Reveal>
-                <p className="note">
-                    <Icon name="info" />
-                    <span>{settings.stats_note}</span>
-                </p>
+                        ))}
+                    </Reveal>
+                )}
+                {settings.stats_note && (
+                    <p className="note">
+                        <Icon name="info" />
+                        <span>{settings.stats_note}</span>
+                    </p>
+                )}
                 <CbmsHighlights />
             </div>
         </section>

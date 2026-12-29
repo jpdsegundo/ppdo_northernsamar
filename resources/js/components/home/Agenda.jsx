@@ -48,6 +48,8 @@ function PriorityCard({ priority, index }) {
 
 export function Agenda() {
     const { priorities } = useSite();
+    // with nothing published there is nothing to show under the heading, so leave the section out
+    if (!priorities?.length) return null;
     return (
         <section className="light" id="agenda" aria-labelledby="agenda-title">
             <div className="wrap">

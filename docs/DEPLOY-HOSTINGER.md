@@ -33,10 +33,11 @@ INQUIRY_NOTIFY_EMAIL=...
 
 ```
 php artisan migrate --force
-php artisan db:seed --force
 php artisan ppdo:staff you@example.com
 php artisan optimize
 ```
+
+`migrate` also loads the starting content into any list that is still empty; it never changes what staff have entered.
 
 Never upload your own computer's `.env` or `database.sqlite`.
 
