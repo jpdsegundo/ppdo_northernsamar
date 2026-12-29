@@ -1,0 +1,17 @@
+id,severity,dataset,item,finding
+D-01,Critical,2024 dashboard,Census population by LGU,"Barangay census counts were matched by name, so same-named barangays swapped values. Provincial total (645,789) is right; 20 of 24 LGU totals are wrong. Not used in this comparison."
+D-02,Resolved,2024 dashboard,Handwashing,"Resolved Dec 2026: 2024 handwashing now comes from PSA's 2024 CBMS Statistical Tables (Table 10, service levels). PSA excludes only the 7,714 households whose facility was not observed; the dashboard's 55,227 'no answer' was an extraction gap."
+D-03,Major,2024 dashboard,Internet access rate by LGU,Original dashboard averages barangay rates. This page recomputes rates as households with access / all households. Confirmed against the 2024 Statistical Tables: counts match for all 569 barangays.
+B-01,Major,2023 tabulation,Year labels,Every sheet says '2022 CBMS' though the file is the 2023 round (6 LGUs).
+B-02,Major,2023 tabulation,"Table 203, age 24","Age 24 shows 1,017 persons; ages 20-24 are 2,160 short of Table 14. Visible in the school attendance chart."
+C-02,Major,Cross-round,Municipal growth,"Some LGUs change by 8-17% between rounds, far above the 0.25%/yr POPCEN growth. Treat differences as coverage effects, not trends."
+D-12,Note,Cross-round,Definitions,2024 internet counts own + shared access; 2022/23 counts 'with access to internet'. Confirm question wording before reading change as real.
+B-04,Verify,2023 tabulation,Mondragon unemployment,28.8% unemployment (others 7.6-16.5%). Needs PSA validation.
+S-01,Major,2024 dashboard,Persons 15+ (LFP base),"Dashboard base 437,164 includes about 1,228 overseas workers; PSA Statistical Tables use 435,936 (15+ excluding OFWs). LFPR moves from 50.36% to 50.50%. Page now uses the PSA base."
+S-02,Major,2024 dashboard,Farmers and fisherfolk,"Shares were computed over total household population. PSA defines them over persons 15+ excluding OFWs (17.9% farmers, 3.9% fisherfolk, not 12.5% and 2.7%). Counts also differ slightly (78,175 vs 79,131 farmers). Page now uses PSA Tables 33-34."
+S-03,Note,2024 Statistical Tables,Fisherfolk table label,PSA Table 34 labels the category 'Fisherfolk / farm worker'; it is fisherfolk and fish workers. Shown here as 'Fisherfolk / fish workers'.
+S-04,Note,2024 Statistical Tables,Cooking fuel,Table 17 has one unlabelled frequency column (a handful of households per LGU). Shown as 'Others (unlabelled in source)'.
+S-05,Note,2024 Statistical Tables,Housing bases,"Tenure, materials, overcrowding, electricity and fuel tables exclude homeless and evacuation-centre households (5 province-wide), so their bases are 147,538 not 147,543."
+S-06,Note,Cross-round,Perception of safety,"2024 uses a four-point scale (very safe, safe, unsafe, never goes out at night); 2022/23 used six categories. Not comparable category by category."
+S-07,Note,Cross-round,Roof and wall materials,"2024 labels are mapped to the 2022/23 ones: metal roofing sheets → galvanized iron/aluminum, sod/thatch → cogon/nipa/anahaw, wood/bamboo walls → wood. Check before reading small changes as trends."
+S-08,Verify,2022/23 BPQ tables,Coverage,"Barangay Profile Questionnaire tables are on file for 16 of 18 LGUs in 2022 (no Gamay, Las Navas) and 5 of 6 in 2023 (no Mondragon). They hold barangay facility data, not household counts."

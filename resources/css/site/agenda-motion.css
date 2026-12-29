@@ -1,0 +1,330 @@
+/* Development Agenda page: motion layer.
+   Sections get .in as they scroll into view (agenda-motion.js); --p (-1..1) is each band's scroll position,
+   used for gentle parallax. Entrance animations run for everyone (including devices set to reduce animations);
+   only continuous motion - parallax, turning rings, floating dots - is left out for reduced-motion settings. */
+@media all {
+  .dv-prog {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--top-h, 74px);
+    height: 3px;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  body.da-on .dv-prog {
+    opacity: 1;
+  }
+  .dv-prog i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--dv-gold, var(--ns-gold)), #f6d38a);
+    transform-origin: left;
+    transform: scaleX(var(--prog, 0));
+  }
+  .dv-hero .dv-start-h {
+    animation: dvIn 0.8s var(--dv-ease) 0.45s both;
+  }
+  .dv-hero .dv-start li {
+    animation: dvIn 0.7s var(--dv-ease) both;
+  }
+  .dv-hero .dv-start li:nth-child(1) {
+    animation-delay: 0.55s;
+  }
+  .dv-hero .dv-start li:nth-child(2) {
+    animation-delay: 0.62s;
+  }
+  .dv-hero .dv-start li:nth-child(3) {
+    animation-delay: 0.69s;
+  }
+  .dv-hero .dv-start li:nth-child(4) {
+    animation-delay: 0.76s;
+  }
+  .dv-hero .dv-start li:nth-child(5) {
+    animation-delay: 0.83s;
+  }
+  .dv-hero .dv-start li:nth-child(6) {
+    animation-delay: 0.9s;
+  }
+  .dv-hero::before {
+    translate: 0 calc(var(--hp, 0) * 90px);
+  }
+  .dv-hero .dv-crumbs {
+    animation: dvIn 0.7s var(--dv-ease) both;
+  }
+  .dv-band .dv-eyebrow::before {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.9s var(--dv-ease) 0.15s;
+  }
+  .dv-band.in .dv-eyebrow::before {
+    transform: none;
+  }
+  .dv-band .dv-wm {
+    translate: 0 calc(var(--p, 0) * -70px);
+    transition:
+      opacity 1.2s ease 0.2s,
+      transform 1.2s var(--dv-ease) 0.2s;
+  }
+  .dv-band:not(.in) .dv-wm {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  .dv-band .dv-display em {
+    transition: clip-path 1s var(--dv-ease) 0.25s;
+  }
+  .dv-band:not(.dv-hero):not(.in) .dv-display em {
+    clip-path: inset(0 100% 0 0);
+  }
+  .dv-band.in .dv-display em {
+    clip-path: inset(0 0 0 0);
+  }
+  #agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::before {
+    translate: 0 calc(var(--p, 0) * 50px);
+    rotate: calc(var(--p, 0) * 12deg);
+  }
+  #agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::after {
+    translate: 0 calc(var(--p, 0) * -36px);
+  }
+  .dv-tiers.dv-anim > * {
+    transform: translateX(-32px);
+  }
+  .dv-tiers.dv-anim > *:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .dv-tiers.dv-anim > *:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+  .dv-has-art .dv-art {
+    translate: 0 calc(var(--p, 0) * 40px);
+    transition:
+      opacity 1.4s ease,
+      transform 1.4s var(--dv-ease);
+  }
+  .dv-has-art:not(.in) .dv-art {
+    opacity: 0;
+    transform: translateY(60px) scale(0.97);
+  }
+  .dv-goal {
+    position: relative;
+    border-top-color: transparent;
+  }
+  .dv-goal::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 4px;
+    background: var(--dv-gold);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.9s var(--dv-ease) calc(var(--i, 0) * 120ms + 0.25s);
+  }
+  .dv-goals.on .dv-goal::before {
+    transform: none;
+  }
+  .dv-goal svg [pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.2s ease calc(var(--i, 0) * 120ms + 0.5s);
+  }
+  .dv-goals.on .dv-goal svg [pathLength] {
+    stroke-dashoffset: 0;
+  }
+  .dv-outs.dv-anim > * {
+    transform: translateY(36px) scale(0.97);
+  }
+  .dv-out:hover {
+    transform: translateY(-4px) !important;
+    transition:
+      transform 0.25s var(--dv-ease),
+      background 0.25s !important;
+  }
+  .dv-hco.on b {
+    animation: dvPop 0.9s cubic-bezier(0.3, 1.45, 0.5, 1) both;
+    animation-delay: calc(var(--i, 0) * 160ms + 0.15s);
+  }
+  @keyframes dvPop {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .dv-strats.dv-anim > * {
+    transform: translateX(-28px);
+    transition-delay: calc(var(--i, 0) * 45ms);
+  }
+  .dv-clusters.dv-anim > * {
+    transform: translateY(40px) rotate(-1.5deg);
+  }
+  .dv-clusters.on > * {
+    transform: none;
+  }
+  .dv-close::before {
+    animation: dvSpin 90s linear infinite;
+  }
+  .dv-close::after {
+    animation: dvFloat 7s ease-in-out infinite alternate;
+  }
+  @keyframes dvSpin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes dvFloat {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -18px;
+    }
+  }
+  .dv-close:not(.in) .dv-ctas {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .dv-close .dv-ctas {
+    transition:
+      opacity 0.8s ease 0.3s,
+      transform 0.8s var(--dv-ease) 0.3s;
+  }
+}
+/* reduced-motion settings: keep the short entrance animations, drop continuous movement */
+@media (prefers-reduced-motion: reduce) {
+  .dv-hero::before,
+  .dv-band .dv-wm,
+  .dv-has-art .dv-art,
+  #agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::before,
+  #agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::after {
+    translate: none;
+    rotate: none;
+  }
+  .dv-close::before,
+  .dv-close::after {
+    animation: none;
+  }
+}
+/* The site-wide stylesheet switches every animation and transition off when the device asks for reduced motion
+   (Windows "Animation effects" off, for example). On this page the short entrance animations are put back for
+   everyone; these id-scoped rules outrank that switch. Continuous motion stays off (block above). */
+@media (prefers-reduced-motion: reduce) {
+  #agenda-view .dv-rv,
+  #agenda-view .dv-anim > * {
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 70ms),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 70ms) !important;
+  }
+  #agenda-view .dv-tiers.dv-anim > *:nth-child(2) {
+    transition-delay: 0.12s !important;
+  }
+  #agenda-view .dv-tiers.dv-anim > *:nth-child(3) {
+    transition-delay: 0.24s !important;
+  }
+  #agenda-view .dv-hero .dv-crumbs {
+    animation: dvIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  #agenda-view .dv-hero .dv-eyebrow {
+    animation: dvIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  #agenda-view .dv-hero .dv-display {
+    animation: dvIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both !important;
+  }
+  #agenda-view .dv-hero .dv-lede {
+    animation: dvIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both !important;
+  }
+  #agenda-view .dv-hero .dv-ctas {
+    animation: dvIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both !important;
+  }
+  #agenda-view .dv-hero .dv-start-h {
+    animation: dvIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both !important;
+  }
+  #agenda-view .dv-hero .dv-start li {
+    animation: dvIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.48s + var(--k, 0) * 70ms) both !important;
+  }
+  #agenda-view .dv-hero .dv-start li:nth-child(1) {
+    --k: 1;
+  }
+  #agenda-view .dv-hero .dv-start li:nth-child(2) {
+    --k: 2;
+  }
+  #agenda-view .dv-hero .dv-start li:nth-child(3) {
+    --k: 3;
+  }
+  #agenda-view .dv-hero .dv-start li:nth-child(4) {
+    --k: 4;
+  }
+  #agenda-view .dv-hero .dv-start li:nth-child(5) {
+    --k: 5;
+  }
+  #agenda-view .dv-hero .dv-start li:nth-child(6) {
+    --k: 6;
+  }
+  #agenda-view .dv-hero::before {
+    animation: dvCap 1.6s ease both !important;
+  }
+  #agenda-view .dv-band .dv-eyebrow::before {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s !important;
+  }
+  #agenda-view .dv-band .dv-wm {
+    transition:
+      opacity 1.2s ease 0.2s,
+      transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s !important;
+  }
+  #agenda-view .dv-band .dv-display em {
+    transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s !important;
+  }
+  #agenda-view .dv-has-art .dv-art {
+    transition:
+      opacity 1.4s ease,
+      transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  #agenda-view .dv-goal::before {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 120ms + 0.25s) !important;
+  }
+  #agenda-view .dv-goal svg [pathLength] {
+    transition: stroke-dashoffset 1.2s ease calc(var(--i, 0) * 120ms + 0.5s) !important;
+  }
+  #agenda-view .dv-hco.on b {
+    animation: dvPop 0.9s cubic-bezier(0.3, 1.45, 0.5, 1) calc(var(--i, 0) * 160ms + 0.15s) both !important;
+  }
+  #agenda-view .dv-close .dv-ctas {
+    transition:
+      opacity 0.8s ease 0.3s,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s !important;
+  }
+  #agenda-view .dv-prog {
+    transition: opacity 0.3s !important;
+  }
+}
+/* Hero title "From one vision to four clusters.": words rise slowly one by one out of a mask. Replays each time the page is opened. */
+#agenda-view #da-title {
+  animation: none !important;
+}
+#da-title .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.04em 0.12em 0;
+  margin-bottom: -0.12em;
+}
+#da-title .w > span {
+  display: inline-block;
+  transform: translateY(110%) rotate(4deg);
+  opacity: 0;
+}
+#da-title.go .w > span {
+  animation: daWord 1.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--i, 0) * 220ms) forwards;
+}
+@keyframes daWord {
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

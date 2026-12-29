@@ -2,38 +2,34 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-/**
- * @property int $id
- * @property string $ref
- * @property string $type
- * @property string $name
- * @property string $email
- * @property string $organization
- * @property string $phone
- * @property string $subject
- * @property string $message
- * @property string $status
- */
-#[Fillable(['ref', 'type', 'name', 'email', 'organization', 'phone', 'subject', 'message', 'consent_at', 'ip_hash', 'status', 'notes'])]
-#[Hidden(['ip_hash'])]
 class Inquiry extends Model
 {
+    public const STATUSES = ['new', 'in_progress', 'closed'];
+
+    protected $fillable = ['name', 'email', 'organization', 'type', 'message', 'status', 'staff_note', 'consented_at'];
+
     protected function casts(): array
     {
-        return ['consent_at' => 'datetime'];
+        return ['consented_at' => 'datetime'];
     }
 
-    /** Reference shown to the requester, e.g. PPDO-20261210-9F3A1C. */
+    protected static function booted(): void
+    {
+        static::creating(function (Inquiry $inquiry) {
+            $inquiry->ref ??= self::newReference();
+        });
+    }
+
+    /** PPDO-YYMMDD-XXXXXX, without letters and digits that are easy to misread. */
     public static function newReference(): string
     {
         do {
-            $ref = 'PPDO-'.now()->format('Ymd').'-'.Str::upper(bin2hex(random_bytes(3)));
-        } while (static::query()->where('ref', $ref)->exists());
+            $code = collect(range(1, 6))->map(fn () => '23456789ABCDEFGHJKMNPQRSTVWXYZ'[random_int(0, 29)])->implode('');
+            $ref = sprintf('PPDO-%s-%s', now()->format('ymd'), Str::upper($code));
+        } while (self::where('ref', $ref)->exists());
 
         return $ref;
     }

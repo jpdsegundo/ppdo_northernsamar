@@ -1,0 +1,991 @@
+/* ===== Development Agenda page (#development-agenda) =====
+   Provincial Development Framework as an editorial infographic: full-width bands,
+   heavy display type, big numerals. Content comes from data/agenda/framework.json. */
+body.da-on main {
+  display: none;
+}
+#agenda-view[hidden] {
+  display: none;
+}
+.dv {
+  --dv-ink: var(--abyss, var(--ns-abyss));
+  --dv-ink2: #16305a;
+  --dv-blue: var(--deep, var(--ns-navy));
+  --dv-sky: var(--lagoon, var(--ns-lagoon));
+  --dv-gold: var(--ns-gold);
+  --dv-gold-ink: var(--ns-gold-ink);
+  --dv-orange: var(--ns-gold);
+  --dv-pale: var(--ns-pale);
+  --dv-navy: var(--ns-navy);
+  --dv-line-d: rgba(220, 232, 248, 0.16);
+  --dv-line-l: rgba(27, 54, 93, 0.16);
+  --dv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  color: var(--dv-navy);
+}
+.dv * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.dv-wrap {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+/* bands */
+.dv-band {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 10vw, 128px) 0;
+}
+.dv-ink {
+  background: var(--dv-ink);
+  color: #fff;
+}
+.dv-blue {
+  background: var(--dv-blue);
+  color: #fff;
+}
+.dv-white {
+  background: #fff;
+}
+.dv-pale {
+  background: var(--dv-pale);
+}
+.dv-orange {
+  background: var(--dv-orange);
+  color: var(--dv-ink);
+}
+.dv-hero {
+  margin-top: -74px;
+  padding-top: calc(74px + clamp(56px, 8vw, 96px));
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(111, 163, 224, 0.18), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 48px), var(--dv-ink);
+  isolation: isolate;
+}
+/* type */
+.dv-eyebrow {
+  margin: 0 0 22px;
+  font:
+    600 0.78rem/1.2 'Figtree',
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dv-gold);
+}
+.dv-eyebrow::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin-bottom: 16px;
+  background: var(--dv-gold);
+}
+.dv-white .dv-eyebrow,
+.dv-pale .dv-eyebrow {
+  color: var(--dv-gold-ink);
+}
+.dv-orange .dv-eyebrow {
+  color: var(--dv-ink);
+}
+.dv-orange .dv-eyebrow::before {
+  background: var(--dv-ink);
+}
+.dv-display {
+  margin: 0;
+  max-width: 16ch;
+  font:
+    800 clamp(2.5rem, 7.2vw, 5.4rem)/0.96 'Bricolage Grotesque',
+    'Avenir Next',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.dv-display em {
+  display: block;
+  font-style: normal;
+  color: var(--dv-gold);
+}
+.dv-white .dv-display em,
+.dv-pale .dv-display em {
+  color: var(--dv-gold-ink);
+}
+.dv-blue .dv-display em {
+  color: var(--dv-sky);
+}
+.dv-orange .dv-display em {
+  color: #6b4706;
+}
+.dv-hero .dv-display {
+  font-size: clamp(2.8rem, 8.6vw, 6.6rem);
+  max-width: 13ch;
+}
+.dv-lede {
+  max-width: 60ch;
+  margin: 28px 0 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--mist, #bbc9dd);
+}
+.dv-src {
+  margin: 56px 0 0;
+  font-size: 13px;
+  color: var(--mist, #bbc9dd);
+}
+/* giant section numeral, as a watermark */
+.dv-wm {
+  position: absolute;
+  right: clamp(0px, 2vw, 24px);
+  top: -0.12em;
+  font:
+    800 clamp(10rem, 26vw, 20rem)/1 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.06em;
+  color: currentColor;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+/* breadcrumbs */
+.dv-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 40px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.dv-crumbs a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+.dv-crumbs a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+/* buttons */
+.dv-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.dv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font:
+    600 1rem 'Figtree',
+    sans-serif;
+  text-decoration: none;
+  border: 1px solid var(--dv-line-d);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s var(--dv-ease);
+}
+.dv-btn-solid {
+  background: var(--dv-gold);
+  border-color: var(--dv-gold);
+  color: #1b1405;
+}
+.dv-btn-line {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.dv-btn:hover {
+  transform: translateY(-2px);
+}
+.dv-btn-solid:hover {
+  background: #f6d58e;
+}
+.dv-btn-line:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.dv-btn span {
+  transition: transform 0.2s var(--dv-ease);
+}
+.dv-btn:hover span {
+  transform: translateX(4px);
+}
+.dv-btn:focus-visible,
+.dv-start button:focus-visible {
+  outline: 3px solid var(--dv-gold);
+  outline-offset: 3px;
+}
+/* hero stats: big figures under a rule */
+/* hero "start here" rows */
+.dv-start-h {
+  margin: 64px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+.dv-start {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dv-start button {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr) auto 24px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--dv-line-d);
+  background: none;
+  color: #fff;
+  font:
+    600 clamp(1rem, 1.6vw, 1.15rem) 'Figtree',
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.dv-start li:last-child button {
+  border-bottom: 1px solid var(--dv-line-d);
+}
+.dv-start button i {
+  font-style: normal;
+  color: var(--dv-gold);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.dv-start button small {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+}
+.dv-start button b {
+  font-weight: 400;
+  transition: transform 0.2s var(--dv-ease);
+}
+.dv-start button:hover b {
+  transform: translateX(6px);
+}
+.dv-start button:hover {
+  color: var(--dv-gold);
+}
+/* 01 vision cascade */
+.dv-tiers {
+  list-style: none;
+  margin: 64px 0 0;
+  padding: 0;
+}
+.dv-tier {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(16px, 4vw, 56px);
+  padding: 32px 0;
+  border-top: 1px solid var(--dv-line-d);
+}
+.dv-tier:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  left: 0;
+  bottom: -14px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--dv-blue);
+  color: var(--dv-gold);
+  font-size: 16px;
+}
+.dv-tl span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lagoon-ink, #a9c9f2);
+}
+.dv-tl b {
+  display: block;
+  margin-top: 6px;
+  font:
+    700 clamp(1.25rem, 2.2vw, 1.6rem)/1.15 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.dv-tv p {
+  margin: 0;
+  font:
+    700 clamp(1.3rem, 2.6vw, 2.1rem)/1.2 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.dv-tv small {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.dv-tier.dv-pr {
+  border-top: 2px solid var(--dv-gold);
+}
+.dv-tier.dv-pr .dv-tv p {
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+}
+.dv-tier.dv-pr .dv-tv p span {
+  color: var(--dv-gold);
+}
+.dv-words {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.dv-words div {
+  padding: 18px 18px 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--dv-line-d);
+  border-top: 3px solid var(--dv-gold);
+  border-radius: 0 0 12px 12px;
+}
+.dv-words b {
+  display: block;
+  font:
+    800 clamp(1.15rem, 2.2vw, 1.6rem)/1.1 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.dv-words span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+/* 02 goals */
+.dv-goals {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 64px 0 0;
+  padding: 0;
+}
+.dv-goal {
+  border-top: 4px solid var(--dv-gold);
+  padding-top: 20px;
+}
+.dv-goal .n {
+  display: block;
+  font:
+    800 clamp(3rem, 6vw, 5rem)/0.9 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--dv-navy);
+}
+.dv-goal svg {
+  width: 40px;
+  height: 40px;
+  margin: 22px 0 14px;
+  fill: none;
+  stroke: var(--dv-gold-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dv-goal p {
+  margin: 0;
+  font:
+    700 clamp(1.05rem, 1.5vw, 1.2rem)/1.3 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+/* 03 outcomes */
+.dv-outs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 64px 0 0;
+  padding: 0;
+  background: var(--dv-line-d);
+  border: 1px solid var(--dv-line-d);
+}
+.dv-out {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 230px;
+  padding: 24px;
+  background: var(--dv-ink);
+  transition: background 0.25s;
+}
+.dv-out:hover {
+  background: var(--dv-ink2);
+}
+.dv-out .n {
+  font:
+    800 3.2rem/0.9 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--dv-gold);
+}
+.dv-out p {
+  margin: auto 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+}
+/* 04 thrust */
+.dv-hco {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 56px 0 0;
+  padding: 0;
+}
+.dv-hco li {
+  border-top: 2px solid var(--dv-ink);
+  padding-top: 16px;
+}
+.dv-hco b {
+  display: block;
+  font:
+    800 clamp(6rem, 16vw, 12rem)/0.85 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.06em;
+  color: var(--dv-ink);
+}
+.dv-hco span {
+  display: block;
+  margin-top: 18px;
+  max-width: 22ch;
+  font:
+    700 clamp(1.15rem, 2vw, 1.5rem)/1.2 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+/* 05 strategies: numbered rows in two columns */
+.dv-strats {
+  list-style: none;
+  columns: 2;
+  column-gap: clamp(24px, 5vw, 72px);
+  margin: 64px 0 0;
+  padding: 0;
+}
+.dv-strats li {
+  display: grid;
+  grid-template-columns: 3.2ch minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  break-inside: avoid;
+  padding: 18px 0;
+  border-top: 1px solid var(--dv-line-l);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.dv-strats li .n {
+  font:
+    800 1.35rem/1 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  color: var(--dv-gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* 06 clusters */
+.dv-clusters {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 64px 0 0;
+  padding: 0;
+}
+.dv-cl {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 260px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--c);
+  color: #fff;
+  transition: transform 0.25s var(--dv-ease);
+}
+.dv-cl:hover {
+  transform: translateY(-6px);
+}
+.dv-cl .n {
+  font:
+    800 1rem 'Figtree',
+    sans-serif;
+  opacity: 0.8;
+}
+.dv-cl b {
+  font:
+    800 clamp(1.3rem, 2.2vw, 1.7rem)/1.1 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+/* closing */
+.dv-close .dv-display {
+  max-width: 18ch;
+}
+/* reveal on scroll: blocks rise in as they reach the screen */
+.dv-rv,
+.dv-anim > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--dv-ease),
+    transform 0.8s var(--dv-ease);
+}
+.dv-anim > * {
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.dv-rv.on,
+.dv-anim.on > * {
+  opacity: 1;
+  transform: none;
+}
+.dv-hero .dv-eyebrow,
+.dv-hero .dv-display,
+.dv-hero .dv-lede,
+.dv-hero .dv-ctas {
+  animation: dvIn 0.9s var(--dv-ease) both;
+}
+.dv-hero .dv-display {
+  animation-delay: 0.1s;
+}
+.dv-hero .dv-lede {
+  animation-delay: 0.25s;
+}
+.dv-hero .dv-ctas {
+  animation-delay: 0.35s;
+}
+@keyframes dvIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* entrance animations run for everyone; continuous motion (parallax, turning rings) is switched off for reduced-motion settings in agenda-motion.css */
+/* narrower screens */
+@media (max-width: 1000px) {
+  .dv-goals,
+  .dv-outs,
+  .dv-clusters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .dv-tier {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .dv-words {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dv-strats {
+    columns: 1;
+  }
+  .dv-hco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dv-hco li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 20px;
+    align-items: end;
+  }
+  .dv-hco span {
+    margin: 0 0 10px;
+  }
+  .dv-start button {
+    grid-template-columns: 3ch minmax(0, 1fr) 24px;
+  }
+  .dv-start button small {
+    display: none;
+  }
+  .dv-out {
+    min-height: 0;
+  }
+}
+@media (max-width: 480px) {
+  .dv-goals,
+  .dv-outs,
+  .dv-clusters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dv-cl {
+    min-height: 180px;
+  }
+}
+#da-title:focus {
+  outline: none;
+}
+/* hero backdrop: the Provincial Capitol, cut out against the sky, set into the navy.
+   Anchored to the top right behind the headline, tinted navy (luminosity blend) and
+   faded out to the left and toward the "Start here" list so the text stays readable. */
+.dv-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 96px;
+  right: -1%;
+  width: min(60vw, 940px);
+  aspect-ratio: 1800/1422;
+  background: url('/img/backgrounds/capitol-front.webp') right top/contain no-repeat;
+  opacity: 0.4;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 42%), linear-gradient(180deg, #000 58%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 42%), linear-gradient(180deg, #000 58%, transparent 96%);
+  mask-composite: intersect;
+  animation: dvCap 1.6s ease both;
+}
+@keyframes dvCap {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 720px) {
+  .dv-hero::before {
+    top: 110px;
+    right: -30vw;
+    width: 125vw;
+    opacity: 0.26;
+  }
+}
+/* Closing "Nortehanon 2040" band: plain blue, no photo; gold rings and sky dots as its geometry. */
+.dv-close {
+  min-height: min(760px, 92vh);
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+.dv-close .dv-wrap {
+  z-index: 1;
+  width: 100%;
+}
+.dv-close::before,
+.dv-close::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.dv-close::before {
+  right: -200px;
+  top: 50%;
+  width: 640px;
+  height: 640px;
+  margin-top: -320px;
+  background-image: url('/img/geometry/rings-gold.svg');
+  opacity: 0.2;
+}
+.dv-close::after {
+  left: 3%;
+  top: 56px;
+  width: 220px;
+  height: 176px;
+  background-image: url('/img/geometry/dots-sky.svg');
+  opacity: 0.3;
+}
+@media (max-width: 900px) {
+  .dv-close {
+    min-height: 0;
+  }
+  .dv-close::before {
+    width: 420px;
+    height: 420px;
+    margin-top: -210px;
+    right: -220px;
+  }
+  .dv-close::after {
+    transform: scale(0.7);
+    opacity: 0.18;
+  }
+}
+/* Societal goals 2040: monument photo as a soft background, right edge on the content column, fading out at the base and left */
+.dv-has-art .dv-art {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  top: clamp(24px, 4vw, 48px);
+  height: calc(100% - clamp(24px, 4vw, 48px));
+  width: auto;
+  max-width: 62%;
+  object-fit: contain;
+  object-position: right bottom;
+  right: max(clamp(16px, 4vw, 40px), calc((100% - 1240px) / 2 + clamp(16px, 4vw, 40px)));
+  opacity: 0.18;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0, #000 52%, transparent 90%),
+    linear-gradient(to right, transparent 0, #000 30%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0, #000 52%, transparent 90%),
+    linear-gradient(to right, transparent 0, #000 30%);
+  mask-composite: intersect;
+}
+@media (max-width: 760px) {
+  .dv-has-art .dv-art {
+    opacity: 0.12;
+    max-width: 90%;
+  }
+}
+/* Geometry in each colour band: thin line rings, dot grids, triangles and hatched discs in a colour that complements the band
+   (gold and sky on navy, navy on gold, navy and sky on white and pale). Corner-placed, faint, behind the content. */
+#agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6) {
+  isolation: isolate;
+}
+#agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6) .dv-wrap {
+  z-index: 1;
+}
+#agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::before,
+#agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+/* 1 · blue: gold rings rising from the bottom left, sky dots top right */
+#dv-s1::before {
+  left: -180px;
+  bottom: -200px;
+  width: 520px;
+  height: 520px;
+  background-image: url('/img/geometry/rings-gold.svg');
+  opacity: 0.22;
+}
+#dv-s1::after {
+  right: 4%;
+  top: 56px;
+  width: 220px;
+  height: 176px;
+  background-image: url('/img/geometry/dots-sky.svg');
+  opacity: 0.35;
+}
+/* 2 · white: navy dots top left, sky triangles bottom left (the monument photo keeps the right) */
+#dv-s2::before {
+  left: -24px;
+  top: 40px;
+  width: 200px;
+  height: 160px;
+  background-image: url('/img/geometry/dots-navy.svg');
+  opacity: 0.14;
+}
+#dv-s2::after {
+  left: -60px;
+  bottom: -110px;
+  width: 340px;
+  height: 230px;
+  background-image: url('/img/geometry/tris-sky.svg');
+  opacity: 0.35;
+}
+/* 3 · navy: sky rings top right, gold crosses bottom left */
+#dv-s3::before {
+  right: -200px;
+  top: -200px;
+  width: 560px;
+  height: 560px;
+  background-image: url('/img/geometry/rings-sky.svg');
+  opacity: 0.18;
+}
+#dv-s3::after {
+  left: 2%;
+  bottom: 40px;
+  width: 280px;
+  height: 240px;
+  background-image: url('/img/geometry/cross-gold.svg');
+  opacity: 0.22;
+}
+/* 4 · gold: navy hatched disc bottom right, navy rings top left */
+#dv-s4::before {
+  right: -70px;
+  bottom: -90px;
+  width: 360px;
+  height: 360px;
+  background-image: url('/img/geometry/stripes-navy.svg');
+  opacity: 0.12;
+}
+#dv-s4::after {
+  left: -220px;
+  top: -220px;
+  width: 520px;
+  height: 520px;
+  background-image: url('/img/geometry/rings-navy.svg');
+  opacity: 0.1;
+}
+/* 5 · pale: navy triangles top right, gold dots bottom left */
+#dv-s5::before {
+  right: -30px;
+  top: 30px;
+  width: 340px;
+  height: 230px;
+  background-image: url('/img/geometry/tris-navy.svg');
+  opacity: 0.1;
+}
+#dv-s5::after {
+  right: 3%;
+  bottom: 36px;
+  width: 220px;
+  height: 176px;
+  background-image: url('/img/geometry/dots-gold.svg');
+  opacity: 0.3;
+}
+/* 6 · navy: gold hatched disc top right, sky dots bottom left */
+#dv-s6::before {
+  right: -80px;
+  top: -60px;
+  width: 340px;
+  height: 340px;
+  background-image: url('/img/geometry/stripes-gold.svg');
+  opacity: 0.14;
+}
+#dv-s6::after {
+  left: 3%;
+  bottom: 40px;
+  width: 220px;
+  height: 176px;
+  background-image: url('/img/geometry/dots-sky.svg');
+  opacity: 0.28;
+}
+@media (max-width: 720px) {
+  #agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::before {
+    transform: scale(0.6);
+    transform-origin: center;
+  }
+  #agenda-view :is(#dv-s1, #dv-s2, #dv-s3, #dv-s4, #dv-s5, #dv-s6)::after {
+    transform: scale(0.7);
+    opacity: 0.18;
+  }
+}
+/* development thrust: H, C and O shown as their logos, on equal white tiles */
+.dv-hco {
+  align-items: stretch;
+}
+.dv-hco li.dv-hco-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-top: 0;
+  padding: 28px 24px 30px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(15, 33, 64, 0.14);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dv-hco li.dv-hco-logo b {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1/1;
+  font-size: 0;
+  line-height: 0;
+}
+.dv-hco li.dv-hco-logo b img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.dv-hco li.dv-hco-logo span {
+  margin: 22px auto 0;
+  max-width: 24ch;
+  color: var(--c);
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .dv-hco li.dv-hco-logo {
+    display: flex;
+    grid-template-columns: none;
+  }
+  .dv-hco li.dv-hco-logo b {
+    max-width: 200px;
+  }
+  .dv-hco li.dv-hco-logo span {
+    margin: 16px auto 0;
+  }
+}
+/* each letter card gets a faint themed object behind it */
+.dv-hco li.dv-hco-logo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -34px;
+  bottom: -30px;
+  width: 66%;
+  aspect-ratio: 1/1;
+  background: center/contain no-repeat;
+  opacity: 0.11;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.dv-hco li.dv-hco-logo::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -40px;
+  top: -40px;
+  width: 46%;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.07;
+  pointer-events: none;
+}
+.dv-hco li[data-l='H']::before {
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%230A8FD0%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M100%20172s-62-36-62-86a34%2034%200%200%201%2062-19%2034%2034%200%200%201%2062%2019c0%2050-62%2086-62%2086z%22/%3E%3Cpath%20d%3D%22M100%2072v52M74%2098h52%22/%3E%3Cpath%20d%3D%22M24%20110h26l10-20%2014%2040%2012-26h12%22/%3E%3C/svg%3E');
+}
+.dv-hco li[data-l='C']::before {
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%233E9C42%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M44%20158c-6-58%2030-108%20116-114-2%2082-50%20122-110%20116z%22/%3E%3Cpath%20d%3D%22M44%20158c26-34%2052-58%2086-80%22/%3E%3Cpath%20d%3D%22M78%20124c-4-14-2-28%204-40M104%20102c10-4%2022-4%2034%200%22/%3E%3Cpath%20d%3D%22M28%20186c40-10%20104-10%20144%200%22/%3E%3C/svg%3E');
+}
+.dv-hco li[data-l='O']::before {
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%23F08519%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M28%20168h148%22/%3E%3Cpath%20d%3D%22M44%20168v-40h22v40M84%20168v-64h22v64M124%20168v-92h22v92%22/%3E%3Cpath%20d%3D%22M40%2092l40-28%2028%2016%2052-44%22/%3E%3Cpath%20d%3D%22M140%2036h20v20%22/%3E%3C/svg%3E');
+}
+/* cluster cards rise when hovered (beats the scroll-in reset) */
+#agenda-view .dv-clusters .dv-cl {
+  transition:
+    transform 0.35s var(--dv-ease),
+    box-shadow 0.35s,
+    filter 0.35s;
+}
+#agenda-view .dv-clusters .dv-cl:hover,
+#agenda-view .dv-clusters.on > .dv-cl:hover,
+#agenda-view .dv-clusters.dv-anim > .dv-cl:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 22px 40px rgba(15, 33, 64, 0.28);
+  filter: brightness(1.06);
+  transition-delay: 0s;
+}

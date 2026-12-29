@@ -1,0 +1,15 @@
+/* Shared design tokens for every PPDO page. Load after fonts.css and before any page stylesheet.
+   Page stylesheets refer to these instead of repeating the brand values. */
+:root {
+  /* Brand colours (PPDO Northern Samar) */
+  --ns-abyss: #0f2140; /* deepest navy: dark backgrounds */
+  --ns-navy: #1b365d; /* main navy */
+  --ns-lagoon: #6fa3e0; /* sky blue accent */
+  --ns-gold: #e8b04b; /* gold accent: buttons, kickers */
+  --ns-gold-ink: #8a5d0b; /* gold for text on white (passes contrast) */
+  --ns-pale: #eef3fa; /* pale blue panels */
+  /* Type */
+  --f-display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Figtree', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --f-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+}

@@ -1,0 +1,121 @@
+[
+{
+"dimension": "Education",
+"dimension_weight": "1/4",
+"indicator": "School Attendance",
+"indicator_weight": "1/8",
+"deprived_if": "Any child in the household aged 5 to 17 years is not currently attending school."
+},
+{
+"dimension": "Education",
+"dimension_weight": "1/4",
+"indicator": "Educational Attainment",
+"indicator_weight": "1/8",
+"deprived_if": "No household member aged 19 years and older has completed full secondary education (old curriculum HS graduation, K-12 SHS graduation, accepted ALS SHS completion or higher attainment). No adult: original rule retained; unresolved attainment: unknown."
+},
+{
+"dimension": "Health and Nutrition",
+"dimension_weight": "1/4",
+"indicator": "Food Insecurity",
+"indicator_weight": "1/12",
+"deprived_if": "Any household member aged 18 years and older experienced moderate or severe food insecurity based on the FIES. This script uses raw score >= 4 as local proxy unless replaced by an official derived FIES variable."
+},
+{
+"dimension": "Health and Nutrition",
+"dimension_weight": "1/4",
+"indicator": "Illness",
+"indicator_weight": "1/12",
+"deprived_if": "Any household member in the past six months got ill/sick/injured and required medical attention but did not avail medical treatment."
+},
+{
+"dimension": "Health and Nutrition",
+"dimension_weight": "1/4",
+"indicator": "Proximity to Health Facilities",
+"indicator_weight": "1/12",
+"deprived_if": "Nearest healthcare center is outside 2 km and nearest hospital is outside 10 km from residence."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Sanitation/Toilet Facility",
+"indicator_weight": "1/36",
+"deprived_if": "Household does not use flush/closed pit toilet or shares toilet facility with other households."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Water Source",
+"indicator_weight": "1/36",
+"deprived_if": "Water source is not piped into dwelling, yard/plot, or protected well; script uses drinking-water service-level fallback where exact source coding is unavailable."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Ownership of Assets",
+"indicator_weight": "1/36",
+"deprived_if": "Household does not own at least one communication asset and durable asset, or at least one mobility asset."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Housing Tenure",
+"indicator_weight": "1/36",
+"deprived_if": "Household resides in rent-free house and lot without consent of owner, or own house/rent-free lot without consent of owner."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Housing Materials",
+"indicator_weight": "1/36",
+"deprived_if": "Roof, wall, or floor is made of salvaged, light, natural, or rudimentary materials."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Electricity",
+"indicator_weight": "1/36",
+"deprived_if": "There is no electricity in the housing unit."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Internet Access",
+"indicator_weight": "1/36",
+"deprived_if": "No household member has access to internet, postpaid or prepaid."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Overcrowding",
+"indicator_weight": "1/36",
+"deprived_if": "The household resides in a house where floor area per person is less than 4 square meters."
+},
+{
+"dimension": "Housing, Water and Sanitation",
+"dimension_weight": "1/4",
+"indicator": "Access to Public Transportation",
+"indicator_weight": "1/36",
+"deprived_if": "Household has no access to any public transportation vehicles within 500-meter radius from dwelling."
+},
+{
+"dimension": "Employment",
+"dimension_weight": "1/4",
+"indicator": "Employment Deprivation",
+"indicator_weight": "1/12",
+"deprived_if": "More than 50 percent of household members in the labor force, aged 18 to 65, are unemployed."
+},
+{
+"dimension": "Employment",
+"dimension_weight": "1/4",
+"indicator": "Labor Underutilization",
+"indicator_weight": "1/12",
+"deprived_if": "More than 50 percent of employed household members, aged 18 to 65, are looking for additional hours of work."
+},
+{
+"dimension": "Employment",
+"dimension_weight": "1/4",
+"indicator": "Working Children not in school",
+"indicator_weight": "1/12",
+"deprived_if": "Any household member aged 5 to 17 years is working and not currently attending school."
+}
+]

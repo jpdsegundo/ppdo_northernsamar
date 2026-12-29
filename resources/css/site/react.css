@@ -1,0 +1,50 @@
+/* Small additions for the React version of the site. Load last. */
+
+/* While a page's code or data loads, keep the footer below the fold */
+.page-loading {
+  min-height: 100vh;
+  background: var(--ns-abyss);
+}
+.page-loading p {
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: 30vh 24px 0;
+  color: #fff;
+  text-align: center;
+}
+
+/* Maps page: the three titles share one cell, so the map does not move when the tab changes */
+.lum-states {
+  display: grid;
+}
+.lum-state {
+  grid-area: 1 / 1;
+}
+.lum-state[data-active='false'] {
+  visibility: hidden;
+}
+#lum-view .lum-hero .lum-state h1 {
+  font-weight: 800;
+}
+#lum-view .lum-state .lede {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* Contact form: the message shown when a request could not be sent */
+.form-failure {
+  color: #b3261e;
+  font-weight: 600;
+}
+.form-failure a {
+  color: inherit;
+}
+
+/* Download center: the filter row wraps instead of widening the page on phones */
+.dc-tools > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.dc-tools .seg {
+  overflow-x: auto;
+}

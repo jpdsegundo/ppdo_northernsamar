@@ -1,0 +1,188 @@
+/* Staff pages */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ns-pale);
+  color: var(--ns-abyss);
+  font: 400 1rem/1.5 var(--f-body);
+}
+h1 {
+  margin: 0 0 16px;
+  font: 700 1.6rem/1.2 var(--f-display);
+}
+small {
+  display: block;
+  color: #5a6b85;
+}
+.ad {
+  display: grid;
+  grid-template: 'top top' auto 'nav main' 1fr / 220px 1fr;
+  min-height: 100vh;
+}
+.ad-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  background: var(--ns-abyss);
+  color: #fff;
+}
+.ad-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: inherit;
+  text-decoration: none;
+}
+.ad-nav {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 12px;
+}
+.ad-nav a {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--ns-navy);
+  text-decoration: none;
+}
+.ad-nav a:hover {
+  background: #fff;
+}
+.ad-nav a.active {
+  background: var(--ns-navy);
+  color: #fff;
+}
+.ad-main {
+  grid-area: main;
+  width: 100%;
+  max-width: 860px;
+  padding: 24px;
+}
+.ad-card {
+  padding: 18px;
+  border: 1px solid #d5deeb;
+  border-radius: 12px;
+  background: #fff;
+}
+.ad-center {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+}
+.ad-signin {
+  width: min(380px, 100%);
+}
+.ad-head,
+.ad-actions,
+.ad-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ad-head {
+  justify-content: space-between;
+}
+.ad-filters input {
+  flex: 1 1 240px;
+}
+.ad-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.ad-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ad-list summary {
+  cursor: pointer;
+}
+.ad-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ad-field {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.ad-field.checkbox {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+.ad-field.checkbox input {
+  order: -1;
+}
+.ad input:not([type='checkbox']),
+.ad select,
+.ad textarea,
+.ad-signin input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #a9b7cb;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: 400 1rem/1.4 var(--f-body);
+}
+.ad .ad-filters select {
+  width: auto;
+}
+:focus-visible {
+  outline: 3px solid var(--ns-gold);
+  outline-offset: 2px;
+}
+.ad-btn {
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid #a9b7cb;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ns-abyss);
+  font: 600 0.95rem/1.2 var(--f-body);
+  cursor: pointer;
+}
+.ad-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ad-btn.primary {
+  border-color: var(--ns-navy);
+  background: var(--ns-navy);
+  color: #fff;
+}
+.ad-btn.danger,
+.ad-error {
+  color: #b3261e;
+}
+.ad-error {
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .ad {
+    grid-template: 'top' auto 'nav' auto 'main' 1fr / 1fr;
+  }
+  .ad-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px;
+  }
+  .ad-nav a {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,159 @@
+/* One corner style for every button on the site (loaded last so it wins):
+   text buttons, tabs and chips are fully rounded pills; icon-only buttons are round */
+.btn,
+.pm-btn,
+.pl-btn,
+.pp-btn,
+.dv-btn,
+.cv-tab,
+.dc-act,
+.lum-sw,
+.pm-more button,
+.pm-pager button,
+.pl-chip,
+.pl-coll,
+.seg button,
+.munlist button,
+.pl-d-actions .pl-btn,
+.pl-d-nav .pl-btn {
+  border-radius: 999px !important;
+}
+.icon-btn,
+.to-top,
+.pl-x,
+.pm-x,
+.cdone .x {
+  border-radius: 999px !important;
+}
+.pm-x {
+  padding: 8px 14px;
+}
+.sq {
+  border-radius: 999px !important;
+}
+.pl-seg {
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pl-seg button {
+  border-radius: 0 !important;
+}
+.pl-seg button:first-child {
+  padding-left: 4px;
+}
+.pl-seg button:last-child {
+  padding-right: 4px;
+}
+/* One corner style for every bordered or filled text box too */
+/* small labels, tags and chips: pills */
+.chip,
+.cat,
+.dc-row .t,
+.cdone .ref,
+.pl-badge,
+.pm-chip,
+.pl-motto span,
+.pl-d-prios span,
+.seg,
+.filters,
+.lum-switch,
+.pl-hz-now b,
+.pp-chips > *,
+.pl-spec-tag {
+  border-radius: 999px !important;
+}
+.pl-spec-tag {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+}
+.pl-badge {
+  padding: 5px 10px;
+}
+/* boxes, cards, panels and fields: curved corners */
+.glass,
+.cb,
+.mapcard,
+.info,
+.pri,
+.pri .ic,
+.doc,
+.way,
+.post,
+.dc-row,
+.dc-row .ic,
+.dc-help a,
+.cdone .eta,
+.consent,
+input,
+select,
+textarea,
+.pl-search,
+.pl-sel select,
+.pm-filters input,
+.pm-filters select,
+.pl-kpis,
+.pm-kpis,
+.pl-side,
+.pl-flow li,
+.pl-contact,
+.pl-matrix,
+.pl-hz,
+.pl-d-facts,
+.pl-empty,
+.pl-panel,
+.pl-shelf.list .pl-book,
+.pm-year,
+.pm-step,
+.pm-card,
+.pm-yc,
+.pm-notice,
+.pm-detail,
+.pm-tablewrap,
+.pm-notes p,
+.dv-out,
+.dv-outs,
+.dv-tier,
+.dv-goal,
+.dv-pr,
+.pp-blk,
+.pp-mi,
+.pp-pil,
+.pp-white,
+.pp-gold,
+.frame figcaption,
+.results a,
+.maptip {
+  border-radius: 14px !important;
+}
+/* boxes made of joined cells keep their rounded outline */
+.pl-kpis,
+.pm-kpis,
+.pl-contact,
+.pl-matrix,
+.pl-d-facts,
+.dv-outs,
+.pm-steps,
+.pl-side {
+  overflow: hidden;
+}
+.pl-cover {
+  border-radius: 10px;
+}
+.pl-hz-bar {
+  border-radius: 999px !important;
+}
+.pl-spec {
+  border-radius: 10px;
+  overflow: hidden;
+}
+/* the header bar stays flat */
+.top .bar {
+  border-radius: 0 !important;
+}
+/* open, line-divided layouts stay square */
+.stat,
+.vision,
+.vision .row div {
+  border-radius: 0 !important;
+}

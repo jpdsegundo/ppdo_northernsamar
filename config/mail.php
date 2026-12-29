@@ -115,9 +115,4 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
-    /*
-    | Where new website inquiries are emailed. Empty = the public contact email in Site settings.
-    */
-    'inquiry_notify_to' => env('INQUIRY_NOTIFY_TO'),
-
 ];

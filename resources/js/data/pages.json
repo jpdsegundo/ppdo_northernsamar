@@ -1,0 +1,38 @@
+{
+    "/": {
+        "title": "PPDO Northern Samar · Planning our future",
+        "description": "Provincial Planning and Development Office of Northern Samar: development plans, provincial data, maps and services."
+    },
+    "/provincial-profile": {
+        "title": "Provincial Profile 2023 · PPDO Northern Samar",
+        "description": "Northern Samar at a glance: people, key rates, districts, economy, vision, mission and development agenda."
+    },
+    "/development-agenda": {
+        "title": "Development Agenda · PPDO Northern Samar",
+        "description": "The Provincial Development Framework: visions, goals, outcomes, strategies and clusters toward Nortehanon 2040."
+    },
+    "/development-plans": {
+        "title": "Development Plans · PPDO Northern Samar",
+        "description": "Framework, investment, sectoral and institutional plans of the Province of Northern Samar in one library."
+    },
+    "/project-monitoring": {
+        "title": "Project Monitoring · PPDO Northern Samar",
+        "description": "Provincial programs, projects and activities tracked from appropriation to disbursement, by fiscal year."
+    },
+    "/download-center": {
+        "title": "Download Center · PPDO Northern Samar",
+        "description": "Every PPDO plan, statistic, map, order and form in one place."
+    },
+    "/cbms-portal": {
+        "title": "CBMS Data Portal · PPDO Northern Samar",
+        "description": "Community-Based Monitoring System results for Northern Samar by province, municipality and barangay."
+    },
+    "/mpi-dashboard": {
+        "title": "Northern Samar MPI Dashboard · PPDO Northern Samar",
+        "description": "Multidimensional Poverty Index results for the 24 municipalities and 569 barangays of Northern Samar."
+    },
+    "/land-use-map": {
+        "title": "Interactive Maps · PPDO Northern Samar",
+        "description": "Interactive land use, hazard and environmental maps of Northern Samar."
+    }
+}

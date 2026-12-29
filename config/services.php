@@ -35,4 +35,17 @@ return [
         ],
     ],
 
+    // latest posts of the PPDO Facebook page, shown in the Updates section
+    'facebook' => [
+        'page_id' => env('FB_PAGE_ID'),
+        'token' => env('FB_PAGE_TOKEN'),
+        'page_url' => env('FB_PAGE_URL'),
+        'version' => env('FB_GRAPH_VERSION', 'v21.0'),
+    ],
+
+    // where new contact-form messages are emailed; empty turns the email off
+    'inquiries' => [
+        'notify' => env('INQUIRY_NOTIFY_EMAIL'),
+    ],
+
 ];

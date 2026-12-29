@@ -3,63 +3,35 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreInquiryRequest;
-use App\Mail\InquiryReceipt;
-use App\Mail\NewInquiryNotice;
+use App\Mail\InquiryReceived;
 use App\Models\Inquiry;
-use App\Models\Setting;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
-use Inertia\Inertia;
+use Throwable;
 
 class InquiryController extends Controller
 {
-    /** Contact form: store the request, give the sender a reference number, notify the office. */
-    public function store(StoreInquiryRequest $request): RedirectResponse
+    public function store(StoreInquiryRequest $request): JsonResponse
     {
-        // Honeypot: real visitors never fill the hidden "website" field. Pretend success, store nothing.
-        if (filled($request->input('website'))) {
-            Inertia::flash('inquiryRef', 'PPDO-RECEIVED');
-
-            return back();
+        if ($request->isSpam()) {
+            return response()->json(['ref' => Inquiry::newReference()], 201);
         }
 
-        $data = $request->safe()->except(['consent', 'website']);
-        $subject = trim((string) ($data['subject'] ?? ''));
-        if ($subject === '') {
-            // The public form has no subject line: use the first line of the message.
-            $subject = Str::limit(trim(Str::before($data['message'], "\n")), 77, '…');
-        }
-
-        $inquiry = Inquiry::query()->create([
-            ...$data,
-            'organization' => (string) ($data['organization'] ?? ''),
-            'phone' => (string) ($data['phone'] ?? ''),
-            'subject' => $subject,
-            'ref' => Inquiry::newReference(),
-            'consent_at' => now(),
-            'ip_hash' => substr(hash_hmac('sha256', (string) $request->ip(), (string) config('app.key')), 0, 32),
-            'status' => 'new',
+        $inquiry = Inquiry::create([
+            ...$request->safe()->except('consent'),
+            'consented_at' => now(),
         ]);
 
-        $this->notify($inquiry);
-
-        Inertia::flash('inquiryRef', $inquiry->ref);
-
-        return back();
-    }
-
-    /** Email the office and the sender. A mail outage must never lose the request itself. */
-    private function notify(Inquiry $inquiry): void
-    {
-        $office = (string) (config('mail.inquiry_notify_to') ?: Setting::get('contact_email'));
-        try {
-            if ($office !== '') {
-                Mail::to($office)->send(new NewInquiryNotice($inquiry));
+        // the message is already stored, so a mail problem must not tell the visitor that sending failed
+        if ($address = config('services.inquiries.notify')) {
+            try {
+                Mail::to($address)->send(new InquiryReceived($inquiry));
+            } catch (Throwable $e) {
+                Log::error('Inquiry email failed', ['ref' => $inquiry->ref, 'error' => $e->getMessage()]);
             }
-            Mail::to($inquiry->email)->send(new InquiryReceipt($inquiry));
-        } catch (\Throwable $e) {
-            report($e);
         }
+
+        return response()->json(['ref' => $inquiry->ref], 201);
     }
 }

@@ -1,0 +1,75 @@
+{
+  "title": "Provincial Development Framework",
+  "source": "Provincial Development Framework, Provincial Planning and Development Office, Provincial Government of Northern Samar",
+  "visions": [
+    {
+      "level": "National vision",
+      "name": "AmBisyon Natin 2040",
+      "statement": "Matatag, Maginhawa at Panatag na Buhay",
+      "translation": "A strongly rooted, comfortable and secure life for all"
+    },
+    {
+      "level": "Regional vision",
+      "name": "Eastern Visayas",
+      "statement": "A resilient and prosperous Eastern Visayas where people enjoy equitable opportunities for sustainable human development"
+    },
+    {
+      "level": "Provincial vision",
+      "name": "Northern Samar 2040",
+      "lead": "Nortehanon 2040",
+      "statement": "Marig-on, Mainuswagon, Malipayon",
+      "words": [
+        { "word": "Marig-on", "meaning": "Strong" },
+        { "word": "Mainuswagon", "meaning": "Progressive" },
+        { "word": "Malipayon", "meaning": "Radiant" }
+      ],
+      "provincial": true
+    }
+  ],
+  "goals": [
+    { "icon": "health", "text": "Healthy, Resilient, and Empowered Communities" },
+    { "icon": "leaf", "text": "Sustainable, Climate-Smart, and Risk-Informed Development" },
+    { "icon": "growth", "text": "Inclusive, Innovative, and Livelihood-Secure Local Economies" },
+    { "icon": "citizen", "text": "Empowered Citizens in a Digitally-Connected and Participatory Governance" }
+  ],
+  "outcomes": [
+    "Expanded Access to Quality Health, Social Welfare, and WASH Services",
+    "Improved Education, Learning Support, and Child Development Services",
+    "Institutionalized Risk-Informed, Climate-Responsive, and Inclusive Local Planning",
+    "Enhanced Ecosystem Resilience and Climate-Adaptive Infrastructure",
+    "Strengthened Agri-Based Livelihoods and Local Economic Development",
+    "Increased Employment, Youth Engagement, Digital Access, and Civic Participation",
+    "Improved Human Resource Capacities for Responsive and Accountable Local Governance",
+    "Promoted Lasting Peace through Inclusive Participation, Conflict Mediation, and Root-Cause Interventions"
+  ],
+  "thrust": {
+    "name": "Serbisyong HCO",
+    "parts": [
+      { "letter": "H", "text": "Health" },
+      { "letter": "C", "text": "Capacity Building and Climate Resilience" },
+      { "letter": "O", "text": "Opportunities" }
+    ]
+  },
+  "strategies": [
+    "Strengthen Health Systems and Social Protection Services",
+    "Improve WASH Facilities and Health Access in GIDAs",
+    "Enhance Access to Quality Education and Child Development Support",
+    "Institutionalize Risk-Informed and Climate-Responsive Local Planning",
+    "Build Local Capacities for Disaster Preparedness and Governance",
+    "Implement Ecosystem-Based Adaptation and Resilient Infrastructure Projects",
+    "Promote Climate-Resilient and Inclusive Agricultural Development",
+    "Develop and Strengthen Tourism Circuits and Enterprises",
+    "Support MSME Growth and Local Value Chain Enhancement",
+    "Generate Inclusive Employment through Skills Training and Job Facilitation",
+    "Strengthen Youth Engagement and Civil Society Participation",
+    "Improve Digital Connectivity, Innovation, and Investment Facilitation",
+    "Implement a Human Resource Capacity Development (CapDev) Program",
+    "Sustain Peace through Inclusive Engagement, Conflict Resolution, and Root-Cause Solutions"
+  ],
+  "clusters": [
+    { "name": "Human Development Cluster", "color": "#1F45C9" },
+    { "name": "Food Security and Sustainable Economic Development Cluster", "color": "#1C8A2E" },
+    { "name": "Ecosystem Resilience and Climate Adaptation Cluster", "color": "#C9202A" },
+    { "name": "Peace and Poverty Alleviation Cluster", "color": "#6E1FB0" }
+  ]
+}
