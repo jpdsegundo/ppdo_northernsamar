@@ -5,7 +5,12 @@ export const emptyValues = (fields, icons = []) =>
     Object.fromEntries(
         fields.map((f) => [
             f.name,
-            { checkbox: false, lines: [], icon: f.required ? (icons[0] ?? '') : '' }[f.type] ?? '',
+            {
+                checkbox: false,
+                lines: [],
+                icon: f.required ? (icons[0] ?? '') : '',
+                select: f.required ? (f.options?.[0]?.value ?? '') : '',
+            }[f.type] ?? '',
         ]),
     );
 
@@ -50,6 +55,17 @@ function Input({ field, value, onChange, icons, ...props }) {
                     {!field.required && <option value="">None</option>}
                     {icons.map((icon) => (
                         <option key={icon}>{icon}</option>
+                    ))}
+                </select>
+            );
+        case 'select':
+            return (
+                <select {...text}>
+                    {!field.required && <option value="">None</option>}
+                    {field.options.map((option) => (
+                        <option key={option.value} value={option.value}>
+                            {option.label}
+                        </option>
                     ))}
                 </select>
             );

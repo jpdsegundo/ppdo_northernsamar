@@ -1,11 +1,16 @@
 import { Link } from 'react-router';
 import { Icon } from '@/components/Icon';
 import { Reveal, CountUp, GrowBar } from '@/components/motion';
+import { useSite } from '@/components/SiteProvider';
 import { CBMS_2024 } from '@/data/figures';
+import { safeHref } from '@/lib/text';
 import { DistrictMap, PeopleGrid, PRODUCTION, RateRing, RATES, SECTORS } from '@/components/profile';
 
 /* Figures come from the 2023 Provincial Profile and the PSA releases cited under each block. */
 export default function Profile() {
+    const { plans, settings } = useSite();
+    // the newest reference edition in the plan library is the Provincial Profile
+    const edition = plans.filter((p) => p.sector === 'reference').sort((a, b) => b.end - a.end)[0];
     return (
         <div id="profile-view" role="main">
             <section className="pp-hero" aria-labelledby="pp-title">
@@ -516,7 +521,7 @@ export default function Profile() {
                         <div className="pp-ctas">
                             <a
                                 className="pp-btn"
-                                href="https://drive.google.com/file/d/1K0cAYhv5sIHJRupyFz24iwTd_-zdDKZr/view"
+                                href={safeHref(edition?.pdf || settings.downloads_url)}
                                 target="_blank"
                                 rel="noopener"
                             >

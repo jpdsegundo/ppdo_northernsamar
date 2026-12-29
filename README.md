@@ -33,7 +33,7 @@ To put it on the server, follow [docs/DEPLOY-HOSTINGER.md](docs/DEPLOY-HOSTINGER
 | `routes/web.php` | Every address: pages, API, admin API, embedded maps |
 | `app/Http/Controllers` | Public API, contact form, Facebook posts; staff API in `Admin/` |
 | `config/content.php` | The lists and settings staff can edit, with their form fields and validation |
-| `database/seeders` | Starting content, loaded by the migrations (it fills only empty lists) |
+| `database/seeders`, `database/data` | Starting content, loaded by the migrations (it fills only empty lists) |
 | `resources/js/pages` | One React component per page |
 | `resources/js/components` | Shared pieces: header, dialogs, cards, home sections, charts |
 | `resources/js/embed`, `components/embed` | The maps and dashboards, each a small page shown in a frame |
@@ -51,9 +51,8 @@ The maps and dashboards stay in frames because each has its own full-page layout
 
 | Content | Where |
 | --- | --- |
-| Updates, services, province figures, agenda directions, library documents, office details | `/admin` |
-| Development plans | `public/data/plans/plans.json` and a cover in `public/img/plans` ([fields](public/data/plans/README.md)) |
-| Executive orders | `public/data/eo/executive-orders.json` ([fields](public/data/eo/README.md)) |
+| Development plans, executive orders, library documents, updates, services, province figures, agenda directions, office details | `/admin` ([steps](docs/UPDATING-CONTENT.md)) |
+| Plan collections, priorities and the plan being prepared | `public/data/plans/plans.json`; the collections are also in `config/content.php` |
 | Projects (PPAs) | `public/data/projects/ppa-fy2025-2026.json` |
 | Development framework | `public/data/agenda/framework.json` |
 | CBMS figures | the files in `public/data/cbms` |

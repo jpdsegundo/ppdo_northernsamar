@@ -1,15 +1,7 @@
 /** Cover image, or a typographic cover for plans without one. */
 export function PlanCover({ plan, lazy = true }) {
     if (plan.cover) {
-        return (
-            <img
-                src={`/img/plans/${plan.id}.webp`}
-                alt=""
-                loading={lazy ? 'lazy' : undefined}
-                width={420}
-                height={560}
-            />
-        );
+        return <img src={plan.cover} alt="" loading={lazy ? 'lazy' : undefined} width={420} height={560} />;
     }
     return (
         <div className="pl-tcover">

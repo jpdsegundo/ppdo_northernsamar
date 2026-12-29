@@ -1,5 +1,27 @@
 import { driveDownload, driveId } from './drive';
 
+/** A plan as the pages use it, from its record in the admin panel. The four priorities keep the order of plans.json. */
+export const toPlan = (record) => ({
+    id: String(record.id),
+    title: record.title,
+    short: record.short,
+    subtitle: record.subtitle,
+    sector: record.sector,
+    start: record.start,
+    end: record.end,
+    summary: record.summary,
+    focus: record.focus || [],
+    pdf: record.file,
+    mb: record.size_mb,
+    pages: record.pages || 0,
+    cover: record.cover,
+    by: record.prepared_by,
+    featured: record.featured,
+    align: [record.align_health, record.align_climate, record.align_livelihoods, record.align_governance].map(
+        Number,
+    ),
+});
+
 /** Where a plan stands in the given year. */
 export function planStatus(plan, year) {
     if (plan.sector === 'reference') return { key: 'done', label: 'Reference edition' };

@@ -28,7 +28,7 @@ export const shortCategory = (category) => SHORT[category] || category;
 export const cardCategory = (category) => CARD[category] || category;
 export const groupTitle = (category) => (category === PLANS_CATEGORY ? 'Development plans' : category);
 
-/** Library records for the plans in data/plans/plans.json. Reference editions are listed by the database instead. */
+/** Library records for the development plans. Reference editions are listed under Library documents instead. */
 export function planDocuments(plans, folderUrl) {
     return plans
         .filter((plan) => plan.sector !== 'reference')
@@ -36,16 +36,16 @@ export function planDocuments(plans, folderUrl) {
             const id = driveId(plan.pdf);
             const period = plan.start === plan.end ? String(plan.start) : `${plan.start}–${plan.end}`;
             return {
-                key: plan.id,
+                key: `plan-${plan.id}`,
                 category: PLANS_CATEGORY,
                 title: /\d{4}$/.test(plan.title) ? plan.title : `${plan.title} ${period}`,
                 short: plan.short,
                 description: (plan.summary || '').split(/(?<=\.)\s/)[0],
                 status: period,
-                url: id ? driveView(id) : folderUrl,
+                url: id ? driveView(id) : plan.pdf || folderUrl,
                 driveId: id,
                 size: plan.mb,
-                cover: plan.cover ? `/img/plans/${plan.id}.webp` : null,
+                cover: plan.cover || null,
             };
         });
 }

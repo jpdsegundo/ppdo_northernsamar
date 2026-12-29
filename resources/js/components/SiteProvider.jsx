@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo } from 'react';
 import { useJson } from '@/lib/hooks';
 import { databaseDocuments, planDocuments } from '@/lib/documents';
+import { toPlan } from '@/lib/plans';
 
 const SiteContext = createContext(null);
 export const useSite = () => useContext(SiteContext);
@@ -11,26 +12,24 @@ export function readInitialContent() {
     return node ? JSON.parse(node.textContent) : {};
 }
 
-/** Site content from the database, joined with the plan library, orders and municipality data files. */
+/** Site content from the database, joined with the plan collections and municipality data files. */
 export function SiteProvider({ content, children }) {
-    const plans = useJson('/data/plans/plans.json').data;
-    const orders = useJson('/data/eo/executive-orders.json').data;
+    const { data: library, error: libraryError } = useJson('/data/plans/plans.json');
     const province = useJson('/data/home/province.json').data;
 
     const site = useMemo(() => {
         const folder = content.settings.downloads_url;
+        const plans = content.plans.map(toPlan);
         return {
             ...content,
+            library: library && { ...library, plans },
+            libraryError,
             plans,
             province,
-            orders: orders || [],
             towns: (province?.map.m || []).map((m) => m.n).sort((a, b) => a.localeCompare(b)),
-            documents: [
-                ...planDocuments(plans?.plans || [], folder),
-                ...databaseDocuments(content.resources, folder),
-            ],
+            documents: [...planDocuments(plans, folder), ...databaseDocuments(content.resources, folder)],
         };
-    }, [content, plans, orders, province]);
+    }, [content, library, libraryError, province]);
 
     return <SiteContext.Provider value={site}>{children}</SiteContext.Provider>;
 }

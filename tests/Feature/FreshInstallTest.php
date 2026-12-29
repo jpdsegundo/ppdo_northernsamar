@@ -25,6 +25,8 @@ class FreshInstallTest extends TestCase
             ->assertJsonCount(4, 'stats')
             ->assertJsonCount(8, 'resources')
             ->assertJsonCount(3, 'news')
+            ->assertJsonCount(16, 'plans')
+            ->assertJsonCount(27, 'orders')
             ->assertJsonPath('services.0.title', 'Provincial GIS and maps')
             ->assertJsonPath('priorities.0.title', 'Healthy, resilient communities')
             ->assertJsonPath('settings.contact_phone', '(055) 500 1098');

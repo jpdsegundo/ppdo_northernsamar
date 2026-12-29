@@ -23,6 +23,7 @@ class ContentController extends Controller
                 'label' => $field[0],
                 'type' => $field[1],
                 'required' => in_array('required', $field[2], true),
+                'options' => collect($field[3] ?? [])->map(fn ($text, $value) => ['value' => (string) $value, 'label' => $text])->values(),
             ])
             ->values();
 
@@ -46,11 +47,18 @@ class ContentController extends Controller
 
     public function store(Request $request, string $type): JsonResponse
     {
-        $item = ContentItem::create([
-            'type' => $type,
-            'position' => (int) ContentItem::where('type', $type)->max('position') + 1,
-            ...$this->validated($request, $type),
-        ]);
+        $values = $this->validated($request, $type);
+        $item = DB::transaction(function () use ($type, $values) {
+            $list = ContentItem::where('type', $type);
+            if (config("content.types.{$type}.newest_first")) {
+                $list->increment('position');
+                $position = 1;
+            } else {
+                $position = (int) $list->max('position') + 1;
+            }
+
+            return ContentItem::create(['type' => $type, 'position' => $position, ...$values]);
+        });
 
         return response()->json($item->only('id', 'published', 'data'), 201);
     }
