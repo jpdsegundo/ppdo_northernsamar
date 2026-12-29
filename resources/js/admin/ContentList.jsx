@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
+import { period } from '@/lib/plans';
 import { emptyValues, Field, toPayload } from './fields';
 
 function Editor({ type, icons, item, onSaved, onCancel }) {
@@ -102,7 +103,7 @@ export function ContentList({ type, icons }) {
                 </button>
             </div>
             {type.key === 'resources' && (
-                <p>Development plans are listed from public/data/plans/plans.json and are not edited here.</p>
+                <p>Development plans and executive orders have their own lists in the menu.</p>
             )}
             {error && (
                 <p className="ad-error" role="alert">
@@ -133,7 +134,14 @@ export function ContentList({ type, icons }) {
                             <div>
                                 <b>{title}</b>
                                 <small>
-                                    {[item.data.category, item.data.published_on, !item.published && 'Hidden']
+                                    {[
+                                        item.data.category,
+                                        item.data.number && `No. ${item.data.number}`,
+                                        item.data.year,
+                                        item.data.start && period(item.data),
+                                        item.data.published_on,
+                                        !item.published && 'Hidden',
+                                    ]
                                         .filter(Boolean)
                                         .join(' · ')}
                                 </small>

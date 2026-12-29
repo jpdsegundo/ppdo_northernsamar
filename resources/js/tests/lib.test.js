@@ -14,12 +14,15 @@ import {
     planDocuments,
 } from '@/lib/documents';
 import { driveId } from '@/lib/drive';
-import { period, planStatus, searchPlans } from '@/lib/plans';
+import { period, planStatus, searchPlans, toPlan } from '@/lib/plans';
 import { findProjects, groupBy, percentLabel, peso, statusOf, total, toProject } from '@/lib/projects';
 import { currentYear, esc, safeHref, telHref, truncate } from '@/lib/text';
 import { newAddress } from '@/routes';
 
 const data = (path) => JSON.parse(readFileSync(`public/data/${path}`, 'utf8'));
+/** Starting content that the migrations load into the database. */
+const starting = (name) => JSON.parse(readFileSync(`database/data/${name}.json`, 'utf8'));
+const PLANS = starting('plans').map((record, i) => toPlan({ id: i + 1, ...record }));
 
 describe('text', () => {
     it('escapes every character that matters in HTML and attributes', () => {
@@ -44,9 +47,22 @@ describe('text', () => {
     });
 });
 
+describe('Drive links', () => {
+    it('finds the id of an uploaded file only', () => {
+        expect(driveId('https://drive.google.com/file/d/abc-1_2/view?usp=sharing')).toBe('abc-1_2');
+        expect(driveId('https://drive.google.com/open?id=abc')).toBe('abc');
+        expect(driveId('https://drive.google.com/drive/folders/abc')).toBeNull();
+        expect(driveId('https://docs.google.com/spreadsheets/d/abc/edit')).toBeNull();
+        expect(driveId(null)).toBeNull();
+    });
+    it('is on every starting executive order', () => {
+        for (const order of starting('orders')) expect(driveId(order.file), order.title).toBeTruthy();
+    });
+});
+
 describe('plans', () => {
-    const library = data('plans/plans.json');
-    const plan = (id) => library.plans.find((p) => p.id === id);
+    const library = { ...data('plans/plans.json'), plans: PLANS };
+    const plan = (cover) => PLANS.find((p) => p.cover === `/img/plans/${cover}.webp`);
 
     it('moves a plan from upcoming to in effect to completed', () => {
         expect(planStatus(plan('aip-2027'), 2026).key).toBe('next');
@@ -59,7 +75,7 @@ describe('plans', () => {
     });
     it('searches topics as well as titles', () => {
         const found = searchPlans(library, { collection: 'all', query: 'climate', sort: 'az' });
-        expect(found.map((p) => p.id)).toContain('lccap-2023-2027');
+        expect(found).toContain(plan('lccap-2023-2027'));
         expect(searchPlans(library, { collection: 'investment', query: '', sort: 'recent' })).toHaveLength(3);
     });
     it('has a cover, a Drive file and four priorities for every plan', () => {
@@ -68,14 +84,15 @@ describe('plans', () => {
         for (const p of library.plans) {
             expect(p.align).toHaveLength(library.priorities.length);
             expect(driveId(p.pdf), p.id).toBeTruthy();
-            if (p.cover) expect(existsSync(`public/img/plans/${p.id}.webp`), p.id).toBe(true);
+            if (p.cover) expect(existsSync(`public${p.cover}`), p.id).toBe(true);
+            expect(library.sectors.map((s) => s.key)).toContain(p.sector);
         }
     });
 });
 
 describe('documents', () => {
-    const plans = planDocuments(data('plans/plans.json').plans, 'https://drive.example/folder');
-    const orders = data('eo/executive-orders.json');
+    const plans = planDocuments(PLANS, 'https://drive.example/folder');
+    const orders = starting('orders');
     const records = databaseDocuments(
         [{ id: 1, category: ORDERS_CATEGORY, title: 'Orders', description: '' }],
         'https://x.example',

@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { driveDownload, driveView } from '@/lib/drive';
+import { driveDownload, driveId } from '@/lib/drive';
 import { Icon } from '@/components/Icon';
 import { useSite } from '@/components/SiteProvider';
 import { RequestLink } from '@/components/links';
+import { safeHref } from '@/lib/text';
 import { Dialog } from './Dialog';
+
+const downloadUrl = ({ file }) => (driveId(file) ? driveDownload(driveId(file)) : safeHref(file));
 
 const line = {
     fill: 'none',
@@ -27,7 +30,7 @@ function OrderList() {
     const rows = orders.filter(
         (o) =>
             (year === 'all' || o.year === year) &&
-            (!term || `${o.no} ${o.title}`.toLowerCase().includes(term)),
+            (!term || `${o.number || ''} ${o.title}`.toLowerCase().includes(term)),
     );
     return (
         <>
@@ -70,8 +73,8 @@ function OrderList() {
                         ...group.map((order) => (
                             <div className="eo-row" key={order.id}>
                                 <span className="eo-no">
-                                    {order.no ? (
-                                        `EO No. ${order.no}`
+                                    {order.number ? (
+                                        `EO No. ${order.number}`
                                     ) : (
                                         <>
                                             EO <em>· {order.year}</em>
@@ -82,7 +85,7 @@ function OrderList() {
                                 <span className="eo-acts">
                                     <a
                                         className="v"
-                                        href={driveView(order.id)}
+                                        href={safeHref(order.file)}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`View ${order.title}`}
@@ -92,7 +95,7 @@ function OrderList() {
                                     </a>
                                     <a
                                         className="d"
-                                        href={driveDownload(order.id)}
+                                        href={downloadUrl(order)}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`Download ${order.title}`}

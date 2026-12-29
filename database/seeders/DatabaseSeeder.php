@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\ContentItem;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 
 /** Starting content, carried over from the site preview. Lists that already have entries are left alone. */
 class DatabaseSeeder extends Seeder
@@ -32,7 +33,7 @@ class DatabaseSeeder extends Seeder
             'contact_email' => 'ppdo_northernsamar@yahoo.com',
             'contact_email_alt' => 'ppdo.northernsamar@gmail.com',
             'office_hours' => 'Monday to Friday, 8:00 AM – 5:00 PM',
-            'downloads_url' => 'https://drive.google.com/drive/folders/16PO05krYEDy154TSfq8OYUD5oPQAgURe',
+            'downloads_url' => 'https://drive.google.com/drive/folders/1VbYySULWG9CLiyX9Ag2Ii5DhnRShDT92',
             'stats_note' => 'Population: 2024 Census of Population (POPCEN), Philippine Statistics Authority, declared official by Proclamation No. 973 (July 2025). It is the latest PSA count for the province.',
             'privacy_notice' => '',
             'footer_note' => '',
@@ -63,7 +64,8 @@ class DatabaseSeeder extends Seeder
                 ['sprout', 'Secure livelihoods', 'Farming, fishing, tourism and enterprise that keep income and food on the table.', ['Agriculture and fisheries', 'Tourism around Biri', 'Local enterprise']],
                 ['network', 'Connected governance', 'Open data, digital services and real consultation with the public.', ['Transparency', 'Digital inclusion', 'Public participation']],
             ]),
-            // the plans themselves come from public/data/plans/plans.json
+            'plans' => File::json(database_path('data/plans.json')),
+            'orders' => File::json(database_path('data/orders.json')),
             'resources' => array_map($row(['category', 'title', 'description', 'status', 'url', 'size_mb', 'cover']), [
                 ['Development Plans', 'Provincial Development Investment Program', 'Priority programs and projects with indicative budgets.', 'Sample record', null, null, null],
                 ['Statistics', 'Socioeconomic Profile of Northern Samar', 'Population, economy, services and infrastructure in one profile.', '2023 Provincial Profile', 'https://drive.google.com/file/d/1zG0SOILsRZDNsQQytnqCPDsP-8ZFBtkp/view', 7.7, '/img/plans/provincial-profile-2023.webp'],

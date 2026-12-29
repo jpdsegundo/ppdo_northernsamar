@@ -8,16 +8,12 @@ import { PlanDrawer } from '@/components/plans/PlanDrawer';
 import { PlanFlow, PlanHorizon, PlanMatrix } from '@/components/plans/charts';
 import { PlanLibrary } from '@/components/plans/PlanLibrary';
 import { useSite } from '@/components/SiteProvider';
-import { useJson } from '@/lib/hooks';
 import { period, planStatus } from '@/lib/plans';
 import { currentYear } from '@/lib/text';
 
-const FEATURED = ['pdpfp-2018-2027', 'lccap-2023-2027', 'pafmp-2024-2030', 'lrndp-2025-2030'];
-
-/* Plan data lives in public/data/plans/plans.json (fields: public/data/plans/README.md). */
+/* Staff edit the plans in the admin panel; the collections are in public/data/plans/plans.json. */
 export default function Plans() {
-    const { settings } = useSite();
-    const { data, error } = useJson('/data/plans/plans.json');
+    const { settings, library: data, libraryError: error } = useSite();
     const [openId, setOpenId] = useState(null);
     const [visible, setVisible] = useState([]);
     if (!data) return <PageStatus error={error} what="The plan library" />;
@@ -76,8 +72,9 @@ export default function Plans() {
                         </div>
                     </div>
                     <div className="pl-specs" role="group" aria-label="Featured plans">
-                        {FEATURED.map((id) => plans.find((p) => p.id === id))
-                            .filter(Boolean)
+                        {plans
+                            .filter((p) => p.featured)
+                            .slice(0, 4)
                             .map((p, i) => (
                                 <button
                                     type="button"
